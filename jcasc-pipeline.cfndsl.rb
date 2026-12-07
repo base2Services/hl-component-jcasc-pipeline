@@ -91,7 +91,9 @@ CloudFormation do
             ],
             Configuration: {
               RepositoryName: FnSub("${EnvironmentName}-jcasc"),
-              BranchName: 'master'
+              BranchName: 'master',
+              # the Trigger events rule starts the pipeline on each push; polling as well runs it twice
+              PollForSourceChanges: false
             }
           }
         ]
